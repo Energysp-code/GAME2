@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea tu mecha · The Eternal Winter</title>
+<meta name="description" content="Diseña tu propio mecha: cúpula, torso, brazos, armas, piernas y colores. Hazle una foto y envíala al equipo de The Eternal Winter.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤖%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080e19;--panel:#111f31;--text:#edf4fa;--muted:#a3b4c5;--ice:#9bdcf5;--red:#e34d5d;--line:rgba(174,207,230,.2);--display:"Oswald","Arial Narrow",sans-serif;--body:"Manrope",Arial,sans-serif;--mono:"DM Mono",monospace}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(900px 500px at 90% -10%,rgba(227,77,93,.16),transparent 60%),radial-gradient(800px 500px at 0 10%,rgba(42,127,176,.22),transparent 60%),var(--bg);color:var(--text);font:16px/1.6 var(--body);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.top{display:flex;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,48px);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.top a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}.top a:hover{border-color:var(--red)}
+main{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 70px}
+h1{font:700 clamp(40px,8vw,76px)/.95 var(--display);text-transform:uppercase;margin:10px 0 8px;animation:up .8s both}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 26px;animation:up .8s .15s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.view{position:sticky;top:12px;border:1px solid var(--ice);background:#060b13;box-shadow:0 20px 70px rgba(0,0,0,.5);overflow:hidden}
+.view svg{display:block;width:100%;height:auto;max-height:78vh}
+.m{animation:fl 5s ease-in-out infinite;transform-box:fill-box}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.stats{display:grid;gap:8px;padding:14px 16px;background:#0b1523;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:78px 1fr 24px;align-items:center;gap:10px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.st i{display:block;height:6px;background:var(--line)}.st i b{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--red));transition:width .4s}
+.panel{display:grid;gap:18px}
+.grp{padding:18px;background:var(--panel);border:1px solid var(--line)}
+.grp h2{margin:0 0 12px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 16px;background:#0b1523;border:1px solid var(--line);color:var(--text);font:600 13px var(--body);cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--ice);transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:#07111d}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw button{width:38px;height:38px;border:2px solid transparent;cursor:pointer;transition:.18s}
+.sw button:hover{transform:scale(1.12)}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 14px rgba(255,255,255,.4)}
+.sw input[type=color]{width:42px;height:38px;border:1px solid var(--line);background:none;padding:2px;cursor:pointer}
+input[type=text],input[type=email]{width:100%;min-height:46px;padding:0 14px;background:#0b1523;border:1px solid var(--line);color:var(--text);font:15px var(--body)}
+input:focus{border-color:var(--ice);outline:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:48px;padding:0 26px;background:var(--red);color:#fff;border:0;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.sec{background:transparent;box-shadow:inset 0 0 0 1px var(--ice)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90}
+.flash.go{animation:fh .5s}
+@keyframes fh{0%{opacity:.9}100%{opacity:0}}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(4,8,14,.92);overflow:auto}
+.modal[hidden]{display:none}
+.card{width:min(860px,100%);display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px;background:var(--panel);border:1px solid var(--ice);animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.94) rotate(-1deg)}}
+.card img{width:100%;height:auto;display:block;border:6px solid #fff;box-shadow:0 12px 40px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
+.card h2{font:700 34px/1 var(--display);text-transform:uppercase;margin:0 0 6px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card label{display:block;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+#res{min-height:22px;font-size:14px;margin:10px 0 0}#res.ok{color:var(--ice)}#res.err{color:#ff8a97}
+@media(max-width:860px){.lab{grid-template-columns:1fr}.view{position:static}.card{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="./">← The Eternal Winter</a><a href="rpg.html">Jugar al RPG →</a></header>
+<main>
+ <h1>Crea tu<br>propio mecha</h1>
+ <p class="sub">Combina cúpula, torso, brazos, armas, piernas y colores. Cuando te guste, hazle una foto y envíasela al equipo.</p>
+ <div class="lab">
+  <div class="view">
+   <div id="svgBox" aria-live="polite"></div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="panel" id="panel">
+   <div class="grp"><h2>Nombre del mecha</h2><input id="name" type="text" maxlength="18" placeholder="Ej: Aurora" autocomplete="off"></div>
+   <div class="acts"><button class="btn" id="snap" type="button">📸 Tomar foto</button><button class="btn sec" id="rand" type="button">Aleatorio</button><button class="btn sec" id="reset" type="button">Reiniciar</button></div>
+  </div>
+ </div>
+</main>
+<div class="flash" id="flash"></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="card">
+  <img id="photo" alt="Foto de tu mecha">
+  <div>
+   <h2 id="mt">¡Foto lista!</h2>
+   <p>Descárgala o envíala al correo de Yeremi (Yeremi22011@Gmail.com).</p>
+   <label for="nm">Tu nombre (opcional)</label><input id="nm" type="text" maxlength="40" autocomplete="name">
+   <label for="em">Tu correo (opcional, para que te respondan)</label><input id="em" type="email" autocomplete="email">
+   <div class="acts" style="margin-top:16px"><button class="btn" id="send" type="button">Enviar a Yeremi</button><a class="btn sec" id="dl" download="mi-mecha.png" href="#">Descargar PNG</a><button class="btn sec" id="close" type="button">Cerrar</button></div>
+   <p id="res" role="status" aria-live="polite"></p>
+  </div>
+ </div>
+</div>
+<iframe name="mailFrame" id="mailFrame" title="Envío" hidden></iframe>
+<form id="mailForm" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/Yeremi22011@Gmail.com" target="mailFrame" hidden>
+ <input name="_subject" value="Nuevo mecha creado en The Eternal Winter"><input name="_captcha" value="false"><input name="_template" value="table"><input name="_honey" tabindex="-1" autocomplete="off">
+ <input name="nombre" id="fN"><input name="email" id="fE"><input name="mecha" id="fM"><input type="file" name="attachment" id="fF">
+</form>
+<script>
+const $=s=>document.querySelector(s);
+const OPT={
+ head:['Cúpula',[['dome','Clásica'],['angular','Angular'],['cyclops','Cíclope'],['antenna','Antena']]],
+ torso:['Torso',[['compact','Compacto'],['armored','Blindado'],['reactor','Reactor']]],
+ arms:['Brazos',[['std','Estándar'],['heavy','Pesados'],['claw','Garras']]],
+ legs:['Piernas',[['biped','Bípedas'],['heavy','Reforzadas'],['treads','Orugas']]],
+ weapon:['Arma',[['none','Ninguna'],['cannon','Cañón'],['sword','Espada'],['shield','Escudo'],['missiles','Misiles']]],
+ bg:['Fondo',[['snow','Nevada'],['dusk','Atardecer'],['hangar','Hangar'],['studio','Estudio']]]};
+const COL=['#6f95b0','#c9d6df','#e34d5d','#d98a2b','#5a7a4a','#5865f2','#8a5ac0','#2b3a4a'];
+const SW=[['main','Color principal'],['accent','Color de detalles'],['glow','Color de luces']];
+// [ataque, defensa, velocidad]
+const ST={head:{dome:[0,1,0],angular:[1,0,1],cyclops:[2,0,0],antenna:[0,0,2]},torso:{compact:[0,1,1],armored:[0,3,-1],reactor:[3,0,0]},arms:{std:[1,1,0],heavy:[3,1,-1],claw:[2,0,1]},legs:{biped:[0,0,2],heavy:[0,2,0],treads:[0,2,-1]},weapon:{none:[0,0,1],cannon:[4,0,0],sword:[3,0,1],shield:[0,4,0],missiles:[4,0,-1]}};
+const DEF={head:'dome',torso:'compact',arms:'std',legs:'biped',weapon:'cannon',bg:'snow',main:'#6f95b0',accent:'#e34d5d',glow:'#9bdcf5',name:''};
+let s={...DEF};
+const mir=x=>'<g transform="translate(400 0) scale(-1 1)">'+x+'</g>';
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function bg(t){
+ let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ if(t==='snow'){let f='';for(let i=0;i<46;i++)f+=`<circle cx="${rnd()*400|0}" cy="${rnd()*450|0}" r="${(rnd()*2+.8).toFixed(1)}" fill="#fff" opacity=".7"/>`;
+  return `<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1626"/><stop offset="1" stop-color="#1f4262"/></linearGradient></defs><rect width="400" height="500" fill="url(#b)"/>${f}<rect y="456" width="400" height="44" fill="#dfe9f1"/>`}
+ if(t==='dusk')return `<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b3d"/><stop offset=".6" stop-color="#e34d5d"/><stop offset="1" stop-color="#ffb36b"/></linearGradient></defs><rect width="400" height="500" fill="url(#b)"/><circle cx="305" cy="330" r="76" fill="#ffd98a" opacity=".92"/><rect y="456" width="400" height="44" fill="#1a1220"/>`;
+ if(t==='hangar'){let l='';for(let x=0;x<400;x+=50)l+=`<rect x="${x}" width="2" height="456" fill="#fff" opacity=".05"/>`;
+  return `<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1823"/><stop offset="1" stop-color="#1d2e42"/></linearGradient></defs><rect width="400" height="500" fill="url(#b)"/>${l}<polygon points="200,0 70,456 330,456" fill="#fff" opacity=".06"/><rect y="456" width="400" height="44" fill="#0b121a"/><rect y="470" width="400" height="5" fill="#d9a82b" opacity=".8"/>`}
+ return `<defs><radialGradient id="b" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#34506b"/><stop offset="1" stop-color="#090f18"/></radialGradient></defs><rect width="400" height="500" fill="url(#b)"/><ellipse cx="200" cy="462" rx="170" ry="26" fill="#000" opacity=".25"/>`;
+}
+function legs(t,m,a,d){
+ const L={biped:`<rect x="150" y="330" width="34" height="104" rx="6" fill="${m}"/><rect x="146" y="372" width="42" height="22" rx="4" fill="${a}"/><rect x="138" y="432" width="52" height="24" rx="6" fill="${d}"/>`,
+  heavy:`<rect x="140" y="325" width="48" height="110" rx="8" fill="${m}"/><rect x="140" y="360" width="48" height="16" fill="${a}"/><rect x="130" y="432" width="64" height="26" rx="6" fill="${d}"/>`};
+ if(t==='treads')return `<rect x="165" y="326" width="70" height="60" rx="8" fill="${m}"/><rect x="118" y="384" width="164" height="72" rx="34" fill="${d}"/><g fill="${a}"><circle cx="156" cy="420" r="16"/><circle cx="200" cy="420" r="16"/><circle cx="244" cy="420" r="16"/></g>`;
+ return L[t]+mir(L[t]);
+}
+function torso(t,m,a,d,e){
+ const belt=`<rect x="146" y="318" width="108" height="14" rx="3" fill="${d}"/>`;
+ if(t==='armored')return `<polygon points="140,190 260,190 270,320 130,320" fill="${m}"/><rect x="104" y="178" width="54" height="38" rx="8" fill="${m}"/><rect x="242" y="178" width="54" height="38" rx="8" fill="${m}"/><g stroke="${a}" stroke-width="4"><path d="M170 225h60M170 240h60M170 255h60"/></g>${belt}`;
+ if(t==='reactor')return `<polygon points="155,190 245,190 255,330 145,330" fill="${m}"/><circle cx="200" cy="255" r="32" fill="${d}"/><circle cx="200" cy="255" r="20" fill="${e}"/><circle cx="200" cy="255" r="28" fill="none" stroke="${a}" stroke-width="3"/>${belt}`;
+ return `<polygon points="158,190 242,190 252,330 148,330" fill="${m}"/><rect x="178" y="214" width="44" height="42" rx="4" fill="${a}"/><circle cx="200" cy="235" r="8" fill="${e}"/>${belt}`;
+}
+function arms(t,m,a,d){
+ const A={std:`<rect x="110" y="205" width="32" height="62" rx="9" fill="${m}"/><rect x="113" y="265" width="27" height="62" rx="6" fill="${a}"/><circle cx="127" cy="336" r="12" fill="${d}"/>`,
+  heavy:`<rect x="94" y="205" width="48" height="70" rx="11" fill="${m}"/><rect x="97" y="273" width="42" height="62" rx="8" fill="${a}"/><rect x="92" y="333" width="52" height="34" rx="8" fill="${d}"/>`,
+  claw:`<rect x="114" y="205" width="28" height="64" rx="8" fill="${m}"/><rect x="117" y="267" width="22" height="54" rx="5" fill="${a}"/><polygon points="112,321 124,321 117,366" fill="${d}"/><polygon points="130,321 142,321 138,366" fill="${d}"/>`};
+ return A[t]+mir(A[t]);
+}
+function weapon(t,a,d,e){
+ if(t==='cannon')return `<rect x="262" y="168" width="62" height="24" rx="6" fill="${d}"/><rect x="322" y="174" width="50" height="12" rx="3" fill="${a}"/><circle cx="374" cy="180" r="6" fill="${e}"/>`;
+ if(t==='sword')return `<rect x="269" y="186" width="9" height="152" fill="#dfe9f1"/><rect x="274" y="186" width="4" height="152" fill="#a9bccd"/><rect x="256" y="330" width="34" height="9" rx="2" fill="${a}"/><circle cx="273" cy="344" r="5" fill="${e}"/>`;
+ if(t==='shield')return `<polygon points="66,236 118,222 118,330 92,356 66,330" fill="${a}" stroke="${d}" stroke-width="4"/><circle cx="92" cy="284" r="10" fill="${e}"/>`;
+ if(t==='missiles'){const p=`<rect x="94" y="146" width="44" height="32" rx="4" fill="${d}"/><g fill="${a}"><circle cx="106" cy="162" r="6"/><circle cx="120" cy="162" r="6"/><circle cx="132" cy="162" r="6"/></g>`;return p+mir(p)}
+ return '';
+}
+function head(t,m,a,d,e){
+ if(t==='angular')return `<polygon points="168,192 172,142 200,122 228,142 232,192" fill="${m}"/><polygon points="180,154 220,154 208,168 192,168" fill="${e}"/><polygon points="200,122 195,98 205,98" fill="${a}"/>`;
+ if(t==='cyclops')return `<rect x="166" y="136" width="68" height="56" rx="20" fill="${m}"/><circle cx="200" cy="164" r="17" fill="${d}"/><circle cx="200" cy="164" r="9" fill="${e}"/>`;
+ if(t==='antenna')return `<rect x="170" y="140" width="60" height="50" rx="6" fill="${m}"/><rect x="179" y="157" width="16" height="9" rx="2" fill="${e}"/><rect x="205" y="157" width="16" height="9" rx="2" fill="${e}"/><path d="M200 140V112" stroke="${a}" stroke-width="4"/><circle cx="200" cy="108" r="7" fill="${a}"/>`;
+ return `<rect x="170" y="176" width="60" height="16" rx="3" fill="${d}"/><path d="M164 180a36 36 0 0 1 72 0z" fill="${m}"/><rect x="174" y="152" width="52" height="15" rx="5" fill="${e}"/>`;
+}
+function build(ser){
+ const m=s.main,a=s.accent,e=s.glow,d='#16212e',nm=(s.name||'Sin nombre').toUpperCase().slice(0,18);
+ return `<svg ${ser?'xmlns="http://www.w3.org/2000/svg" width="800" height="1000" ':''}viewBox="0 0 400 500" role="img" aria-label="Tu mecha: ${esc(nm)}">${bg(s.bg)}<ellipse cx="200" cy="458" rx="115" ry="10" fill="#000" opacity=".35"/><g class="m">${legs(s.legs,m,a,d)}${torso(s.torso,m,a,d,e)}${arms(s.arms,m,a,d)}${weapon(s.weapon,a,d,e)}${head(s.head,m,a,d,e)}</g><text x="200" y="490" text-anchor="middle" font-family="Oswald,Impact,Arial Narrow,sans-serif" font-size="22" font-weight="700" letter-spacing="5" fill="#fff" stroke="#0b1626" stroke-width="5" stroke-linejoin="round" paint-order="stroke">TEW · ${esc(nm)}</text></svg>`;
+}
+
+/* --- interfaz --- */
+const panel=$('#panel'),acts=panel.lastElementChild;
+for(const k in OPT){
+ const g=document.createElement('div');g.className='grp';g.innerHTML=`<h2>${OPT[k][0]}</h2><div class="chips" data-k="${k}"></div>`;
+ OPT[k][1].forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.dataset.v=v;b.onclick=()=>{s[k]=v;draw()};g.lastChild.append(b)});
+ panel.insertBefore(g,acts);
+}
+SW.forEach(([k,l])=>{
+ const g=document.createElement('div');g.className='grp';g.innerHTML=`<h2>${l}</h2><div class="sw" data-k="${k}"></div>`;
+ COL.forEach(c=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.dataset.v=c;b.setAttribute('aria-label',c);b.onclick=()=>{s[k]=c;draw()};g.lastChild.append(b)});
+ const i=document.createElement('input');i.type='color';i.setAttribute('aria-label','Color personalizado');i.oninput=()=>{s[k]=i.value;draw()};g.lastChild.append(i);
+ panel.insertBefore(g,acts);
+});
+function draw(){
+ $('#svgBox').innerHTML=build(false);
+ document.querySelectorAll('.chips').forEach(c=>[...c.children].forEach(b=>b.setAttribute('aria-pressed',String(s[c.dataset.k]===b.dataset.v))));
+ document.querySelectorAll('.sw').forEach(c=>{[...c.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',String(s[c.dataset.k]===b.dataset.v)));c.querySelector('input').value=s[c.dataset.k]});
+ const t=[2,2,2];for(const k in ST){const v=ST[k][s[k]];v.forEach((n,i)=>t[i]+=n)}
+ $('#stats').innerHTML=['Ataque','Defensa','Velocidad'].map((n,i)=>{const v=Math.max(1,Math.min(10,t[i]));return `<div class="st"><span>${n}</span><i><b style="width:${v*10}%"></b></i><span>${v}</span></div>`}).join('');
+}
+$('#name').oninput=e=>{s.name=e.target.value;draw()};
+$('#rand').onclick=()=>{const p=a=>a[Math.random()*a.length|0];for(const k in OPT)s[k]=p(OPT[k][1])[0];SW.forEach(([k])=>s[k]=p(COL));draw()};
+$('#reset').onclick=()=>{s={...DEF};$('#name').value='';draw()};
+draw();
+
+/* --- foto y envío --- */
+let blob=null,url='';
+async function snap(){
+ const b=$('#snap');b.disabled=true;
+ const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+ try{
+  const u=URL.createObjectURL(new Blob([build(true)],{type:'image/svg+xml;charset=utf-8'}));
+  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});
+  const c=document.createElement('canvas');c.width=800;c.height=1000;c.getContext('2d').drawImage(img,0,0,800,1000);URL.revokeObjectURL(u);
+  blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+  $('#photo').src=url;$('#dl').href=url;$('#dl').download=(s.name||'mi-mecha').replace(/\W+/g,'-')+'.png';
+  $('#res').textContent='';$('#res').className='';$('#modal').hidden=false;$('#send').focus();
+ }catch{alert('No se pudo hacer la foto. Prueba con otro navegador.')}
+ b.disabled=false;
+}
+$('#snap').onclick=snap;
+$('#close').onclick=()=>$('#modal').hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
+let lock=0;
+$('#send').onclick=()=>{
+ const r=$('#res');
+ if(Date.now()<lock){r.className='err';r.textContent='Espera unos segundos antes de enviar otra foto.';return}
+ try{
+  const dt=new DataTransfer();dt.items.add(new File([blob],'mecha-'+(s.name||'sin-nombre').replace(/\W+/g,'-')+'.png',{type:'image/png'}));
+  $('#fF').files=dt.files;
+ }catch{r.className='err';r.textContent='Tu navegador no permite adjuntar desde aquí. Descarga el PNG y envíalo a Yeremi22011@Gmail.com.';return}
+ $('#fN').value=$('#nm').value;$('#fE').value=$('#em').value;$('#fM').value=s.name||'Sin nombre';
+ const bt=$('#send');bt.disabled=true;r.className='';r.textContent='Enviando…';
+ const done=()=>{bt.disabled=false;lock=Date.now()+20000;r.className='ok';r.textContent='¡Enviado! Yeremi recibirá tu mecha por correo. Si no llega, descarga la foto y mándala tú mismo.'};
+ $('#mailFrame').addEventListener('load',done,{once:true});
+ $('#mailForm').submit();
+ setTimeout(()=>{if(bt.disabled)done()},7000);
+};
+</script>
+</body>
+</html>
